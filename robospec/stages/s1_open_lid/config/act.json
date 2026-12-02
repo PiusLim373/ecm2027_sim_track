@@ -1,0 +1,7 @@
+{
+  "checkpoint": "model",
+  "device": "cpu",
+  "ensemble": 0.01,
+  "done_after_s": 8.2,
+  "time_cap_s": 30.0
+}

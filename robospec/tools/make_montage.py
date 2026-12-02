@@ -1,6 +1,6 @@
 """Stitch evaluator episode recordings (head + wrist cams) into one labelled H.264 video.
 
-usage: python -m robospec.tools.make_montage OUT.mp4 PATH [PATH ...] [--policy scripted_smoke]
+usage: python -m robospec.tools.make_montage OUT.mp4 PATH [PATH ...] [--policy dummy_move_test]
 PATH is an episode dir (has manifest.json) or any parent dir; episodes are found recursively.
 Labels come from the episode's events.jsonl (the action sent at each step); --policy adds
 phase names when the policy module defines phase_at(t).

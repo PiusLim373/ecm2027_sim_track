@@ -1,6 +1,6 @@
 """gRPC policy client loop for the ecm27.policy.v1 evaluator.
 
-usage: python -m robospec.run --policy scripted_smoke [--max_steps N] [--endpoint host:port]
+usage: python -m robospec.run [--policy hero] [--max_steps N] [--endpoint host:port]
 The endpoint defaults to $ECM27_EVAL_ENDPOINT, then 127.0.0.1:50000.
 """
 import argparse
@@ -21,7 +21,7 @@ MAX_MSG_BYTES = 64 * 1024 * 1024
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--policy", default="scripted_smoke", help="registry name or module:Class")
+    p.add_argument("--policy", default="hero", help="registry name or module:Class")
     p.add_argument("--endpoint", default=os.environ.get("ECM27_EVAL_ENDPOINT", "127.0.0.1:50000"))
     p.add_argument("--max_steps", type=int, default=None, help="default: policy.max_steps, else run forever")
     p.add_argument("--connect_timeout", type=float, default=30 * 60, help="seconds to wait for the server")

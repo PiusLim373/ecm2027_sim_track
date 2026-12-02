@@ -1,0 +1,6 @@
+# The LeRobot env (conda name locoman_eai_lr): runs the policy client (python -m robospec.run) and ACT.
+# Install with the pinned versions: pip install -r requirements.txt -c constraints.txt
+lerobot[training,diffusion]==0.7.0
+h5py==3.16.0
+grpcio==1.85.3
+protobuf==7.36.2

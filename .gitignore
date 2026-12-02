@@ -18,3 +18,7 @@ venv/
 build/
 dist/
 configs/evaluation/*.local.yml
+# ACT checkpoints (copied in locally, not in git)
+robospec/stages/*/config/model/
+# our own plan and design notes, kept local
+robospec/docs/

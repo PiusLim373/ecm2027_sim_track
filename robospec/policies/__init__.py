@@ -2,7 +2,8 @@
 import importlib
 
 REGISTRY = {
-    "scripted_smoke": "robospec.policies.scripted_smoke:ScriptedSmoke",
+    "hero": "robospec.policies.hero:Hero",
+    "dummy_move_test": "robospec.policies.dummy_move_test:DummyMoveTest",
 }
 
 

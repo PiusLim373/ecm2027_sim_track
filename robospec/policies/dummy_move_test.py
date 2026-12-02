@@ -34,7 +34,7 @@ def phase_at(t: int):
     return PHASES[-1], 0.0
 
 
-class ScriptedSmoke(Policy):
+class DummyMoveTest(Policy):
     max_steps = TOTAL_STEPS
 
     def __init__(self):
