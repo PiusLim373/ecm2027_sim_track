@@ -43,6 +43,7 @@ $P -c "import torch, lerobot, grpc, cv2, h5py; print('torch', torch.__version__,
   NVIDIA driver; on another GPU or driver, drop the torch/CUDA lines from the constraints and let pip pick a build.
 - The policy itself needs only numpy, grpcio and protobuf (plus torch and lerobot for the ACT stage); the
   scripted stages also use OpenCV, which comes with LeRobot.
+- Then fetch the models: `$P -m robospec.tools.fetch_models` (see "Configs" in `robospec/README.md`).
 - Check the setup: unit tests (`PYTHONPATH=$PWD python -m pytest robospec robospec_sim -q`), then
   `bash robospec_sim/s2_s3_old_part_out/run.sh` (starts the simulator, runs one stage, prints the points).
 

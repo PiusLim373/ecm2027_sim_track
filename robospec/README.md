@@ -37,7 +37,8 @@ robospec/
     s6_close_lid/      # not started
     <stage>/stage.py   #   the class hero calls; config/, tools/, tests/ beside it
   data/                # demo pipeline: fetch -> index (stage boundaries) -> build LeRobot sets -> push
-  tools/make_montage.py  # recorded episode -> labelled head + wrist video
+  tools/               # make_montage (recorded episode -> labelled video), fetch_models / push_model (weights)
+  models.json          # each stage's model: HF repo + pinned revision
   configs/             # simulator configs for local runs (robot start poses)
 ```
 
@@ -115,9 +116,22 @@ On this laptop the scripts cap the simulator at 16 GB (`systemd-run`) and drop t
 - Small per-stage files live in `stages/<stage>/config/`, loaded relative to the module (works from any cwd).
   Each config folder's README says which tool writes which file; don't hand-edit generated ones.
 - Robot-wide data is in `common/config/` (`robospec_sim/common/export_chain.py`, `arm_link_points.py` write it).
-- **ACT weights are not in git.** Copy a checkpoint's inference files (`config.json`, `model.safetensors`,
-  `policy_pre/postprocessor*.json/.safetensors`, not `train_config.json`) into `stages/s1_open_lid/config/model/`
-  (gitignored), or point `ROBOSPEC_ACT_CKPT` at a checkpoint folder.
+- **Model weights are not in git.** Each stage's ACT checkpoint is a public Hugging Face model repo,
+  `<user>/ecm2027_<stage>_act`, pinned to a revision in `robospec/models.json`. Get them with
+
+  ```bash
+  python -m robospec.tools.fetch_models            # all stages; --stage s1_open_lid for one
+  ```
+
+  (LeRobot env, repo root.) It downloads into `stages/<stage>/config/model/` (gitignored) and skips what is already
+  there. Run it after any pull that changes `models.json`, and when building the policy image. The policy never
+  downloads at run time: the evaluation has no internet. `python -m robospec.stages.s1_open_lid.tools.check_offline`
+  checks that a checkpoint loads with no network.
+- **New checkpoint:** after `hf auth login` (write token), run
+  `python -m robospec.tools.push_model <stage> <ckpt>/pretrained_model [--dataset <user>/<set>]`. It uploads the
+  inference files only (never `train_config.json`) to your own `<user>/ecm2027_<stage>_act` and moves the pin in
+  `models.json`. Commit `models.json`: that commit is what switches everyone to the new model. For the final
+  submission, keep all models under one account.
 
 ## Environment variables
 

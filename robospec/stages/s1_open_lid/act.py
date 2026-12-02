@@ -54,6 +54,8 @@ class ACT(Policy):
         self.device = torch.device(device or os.environ.get("ROBOSPEC_DEVICE", "cpu"))
         self.wheels = os.environ.get("ROBOSPEC_BASE_CMD", "wheels") == "wheels"
         config = PreTrainedConfig.from_pretrained(ckpt)
+        # No ImageNet backbone download: the checkpoint's own weights replace it anyway, and the policy runs offline.
+        config.pretrained_backbone_weights = None
         config.device = str(self.device)
         ensemble = ensemble if ensemble is not None else os.environ.get("ROBOSPEC_ACT_ENSEMBLE")
         if ensemble:

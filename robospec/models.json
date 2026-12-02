@@ -1,0 +1,14 @@
+{
+  "s1_open_lid": {
+    "repo": "piuslim373/ecm2027_s1_open_lid_act",
+    "revision": "50dba2640f14a72b11ae873c135aa76349caed9b"
+  },
+  "s5_new_part_in": {
+    "repo": "piuslim373/ecm2027_s5_new_part_in_act",
+    "revision": "a934dab8b1f70ae697d3bc7a55c0cf7bc58c3919"
+  },
+  "s6_close_lid": {
+    "repo": "piuslim373/ecm2027_s6_close_lid_act",
+    "revision": "79dd41fb62b26407ce01b2e90a95b63c3b1077c6"
+  }
+}
