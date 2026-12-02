@@ -3,6 +3,10 @@
     "repo": "piuslim373/ecm2027_s1_open_lid_act",
     "revision": "50dba2640f14a72b11ae873c135aa76349caed9b"
   },
+  "s2_s3_old_part_out": {
+    "repo": "piuslim373/ecm2027_s2_s3_old_part_out_act",
+    "revision": "8b1228d9d4260851dab6bed50c0a2b1dcf4e1e5e"
+  },
   "s5_new_part_in": {
     "repo": "piuslim373/ecm2027_s5_new_part_in_act",
     "revision": "a934dab8b1f70ae697d3bc7a55c0cf7bc58c3919"
